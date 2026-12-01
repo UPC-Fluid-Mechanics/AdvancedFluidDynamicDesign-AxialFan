@@ -161,7 +161,7 @@ The report releases have to fulfill the following quality criteria:
 ### CFD
 
 #### Release 1
-1. CAD description
+1. CAD description of 2D for mean line analysis
 2. Mesh description
 3. Boundary conditions
 #### Release 2
