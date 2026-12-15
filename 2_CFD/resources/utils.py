@@ -173,3 +173,15 @@ def compute_cascade_coefficients(F_x, F_y, c_x, U_y1, rho, s, l, b, beta_2):
         'C_D': C_D,
         'DF': DF
     }
+def get_mean_from_csv(file_path, column, n_last=200):
+    """
+    Return the mean of a column over the last n_last iterations of a SimScale CSV
+    (forces and moments, area averages...) and a 95% band (2 std).
+    If the column does not exist, the available columns are printed.
+    """
+    import pandas as pd
+    df = pd.read_csv(file_path)
+    if column not in df.columns:
+        raise KeyError(f"Column '{column}' not found in {file_path}. Available columns: {list(df.columns)}")
+    values = df[column].tail(n_last)
+    return values.mean(), 2 * values.std()
